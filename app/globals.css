@@ -132,3 +132,33 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 @media(max-width:760px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#faf8f4f2}}
 
 .brand-logo{filter:url("/brand-palette.svg#logo-colours")}
+
+/* Responsive cinema: three independently composed scenes. */
+.scroll-film,.scroll-film picture,.scroll-film img,.scroll-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.scroll-film video{opacity:0}
+.scroll-film video.film-ready{opacity:1}
+.journey,.connection-scene{height:240svh}
+.journey.still,.connection-still{height:100svh}
+.connection-scene{position:relative;background:var(--paper)}
+.connection-scene .second{opacity:1;transform:none;pointer-events:auto}
+.journey .intro{opacity:1;transform:none}
+.journey .film-wash,.connection-scene .film-wash{background:linear-gradient(90deg,#faf8f4ed 0%,#faf8f4b3 32%,#faf8f433 60%,transparent 78%)}
+.portrait-world .scroll-film video{object-position:center}
+.about-scene[data-chapter="2"] .portrait-bottom{background:linear-gradient(90deg,#faf8f4d9 0%,#faf8f480 48%,transparent 90%)}
+.about-scene[data-chapter="2"] .about-copy{left:6vw;width:58%;text-align:left}
+.about-scene[data-chapter="2"] .about-kicker{justify-content:flex-start}
+@media(max-width:760px){
+  .journey,.connection-scene{height:230svh}
+  .journey.still,.connection-still{height:100svh}
+  .film .scroll-film video,.portrait-world .scroll-film video{object-position:center}
+  .journey .film-wash,.connection-scene .film-wash,.about-scene[data-chapter="2"] .portrait-bottom{background:linear-gradient(0deg,#faf8f4f2 0%,#faf8f4e6 37%,#faf8f470 63%,transparent 88%)}
+  .journey .intro,.connection-scene .second{top:auto;bottom:105px;left:6vw;right:6vw}
+  .journey .intro h1{font-size:clamp(42px,11vw,64px)}
+  .connection-scene .second h2{font-size:clamp(45px,11vw,68px)}
+  .about-scene[data-chapter="2"] .about-copy{left:6vw;right:6vw;width:auto}
+}
+@media(max-width:760px) and (max-height:740px){
+  .journey .intro,.connection-scene .second{bottom:86px}
+  .journey .intro p{margin:10px 0}
+  .journey .intro h1{font-size:clamp(38px,10.5vw,50px)}
+}
