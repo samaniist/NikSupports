@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+
+import MobileSequence from './mobile-sequence';
 
 type Device = 'desktop' | 'mobile';
-type Quality = '4k' | 'hd' | 'scrub';
+type Quality = '4k' | 'hd' | 'scrub' | 'sequence';
 
 export default function ScrollFilm({ scene, motion, onChapter }: {
   scene: RefObject<HTMLElement | null>;
@@ -27,8 +29,7 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
       setFailed(false);
       setQuality(null);
       if (nextDevice === 'mobile') {
-        // Every mobile frame is a keyframe, so random access requires one decode.
-        setQuality('scrub');
+        setQuality('sequence');
         return;
       }
       let nextQuality: Quality = '4k';
@@ -59,12 +60,12 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
     };
   }, []);
 
-  const source = device && quality ? `/continuous/journey-${device}-${quality}.mp4` : null;
+  const source = device && quality && quality !== 'sequence' ? `/continuous/journey-${device}-${quality}.mp4` : null;
 
   useEffect(() => {
     const el = scene.current;
     const v = video.current;
-    if (!el || !motion) return;
+    if (!el || !motion || quality === 'sequence') return;
     let frame = 0;
     let target = 0;
     let lastProgress = -1;
@@ -167,11 +168,14 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
     };
   }, [scene, motion, source, device, quality, failed, onChapter]);
 
+  const fallbackToVideo = useCallback(() => setQuality('scrub'), []);
+
   return <div className="scroll-film" aria-hidden="true">
     <picture>
       <source media="(max-width: 760px)" srcSet="/continuous/journey-mobile.jpg"/>
       <img src="/continuous/journey-desktop.jpg" alt="" />
     </picture>
+    {motion && quality === 'sequence' && <MobileSequence scene={scene} onChapter={onChapter} onFailure={fallbackToVideo}/>}
     {motion && source && !failed && <video key={source} ref={video} muted playsInline preload="auto"
       src={source}
       onLoadedData={() => setReady(true)}
