@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 type Device = 'desktop' | 'mobile';
-type Quality = '4k' | 'hd';
+type Quality = '4k' | 'hd' | 'scrub';
 
 export default function ScrollFilm({ scene, motion, onChapter }: {
   scene: RefObject<HTMLElement | null>;
@@ -26,6 +26,11 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
       setReady(false);
       setFailed(false);
       setQuality(null);
+      if (nextDevice === 'mobile') {
+        // Every mobile frame is a keyframe, so random access requires one decode.
+        setQuality('scrub');
+        return;
+      }
       let nextQuality: Quality = '4k';
       try {
         if (navigator.mediaCapabilities) {
@@ -33,8 +38,8 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
             type: 'file',
             video: {
               contentType: 'video/mp4; codecs="avc1.640033"',
-              width: nextDevice === 'mobile' ? 2160 : 3840,
-              height: nextDevice === 'mobile' ? 3840 : 2160,
+              width: 3840,
+              height: 2160,
               bitrate: 16000000,
               framerate: 24
             }
@@ -62,6 +67,9 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
     if (!el || !motion) return;
     let frame = 0;
     let target = 0;
+    let lastProgress = -1;
+    const progressBar = el.querySelector<HTMLElement>('.progress');
+    const scrollLine = el.querySelector<HTMLElement>('.scroll-line');
     let seekStarted = 0;
     let slowSeeks = 0;
     let lastChapter = -1;
@@ -89,8 +97,15 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
       const rect = el.getBoundingClientRect();
       const stageHeight = el.firstElementChild?.clientHeight || innerHeight;
       const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, el.offsetHeight - stageHeight)));
-      el.style.setProperty('--progress', String(progress));
-      target = progress * Math.max(0, (v?.duration || 15) - 1 / 24);
+      if (progress !== lastProgress) {
+        lastProgress = progress;
+        // Limit style updates to the two progress indicators.
+        progressBar?.style.setProperty('--progress', String(progress));
+        scrollLine?.style.setProperty('--progress', String(progress));
+      }
+      const duration = Number.isFinite(v?.duration) ? v!.duration : 15;
+      const lastFrame = Math.max(0, Math.ceil(duration * 24) - 1);
+      target = Math.min(lastFrame, Math.round(progress * lastFrame)) / 24;
       if (!v || failed) updateChapter(target);
       seek();
     };
@@ -162,7 +177,7 @@ export default function ScrollFilm({ scene, motion, onChapter }: {
       onLoadedData={() => setReady(true)}
       onError={() => {
         setReady(false);
-        if (quality === '4k') setQuality('hd');
+        if (quality === '4k' || quality === 'scrub') setQuality('hd');
         else setFailed(true);
       }}
       className={ready ? 'film-ready' : ''} />}
