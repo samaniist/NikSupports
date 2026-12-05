@@ -131,7 +131,7 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 /* Avoid live backdrop blurring over every decoded video frame on phones. */
 @media(max-width:760px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#faf8f4f2}}
 
-.brand-logo{filter:url("/brand-palette.svg#logo-colours")}
+
 
 /* Responsive cinema: three independently composed scenes. */
 .scroll-film,.scroll-film picture,.scroll-film img,.scroll-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
