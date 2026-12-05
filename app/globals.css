@@ -243,3 +243,16 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 /* The mobile film is painted directly as high-resolution independently decoded frames. */
 .scroll-film .mobile-film-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none}
 .scroll-film .mobile-film-canvas.film-ready{opacity:1}
+
+@font-face{font-family:"Studio Signature";src:url("/fonts/mrs-saint-delafield-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.footer-base{align-items:center;flex-wrap:wrap;gap:20px}
+.studio-credit{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:12px 28px 12px 24px;border:1px solid #858f7255;border-radius:999px;background:#fffdf9;color:var(--ink);box-shadow:0 4px 16px #193b2b0c;transition:background .2s,border-color .2s}
+.studio-credit:hover{background:#f0f3eb;border-color:#858f72}
+.studio-credit-text{display:flex;flex-direction:column;gap:3px}
+.studio-credit-eyebrow{font-size:10px;line-height:1.3;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap}
+.studio-credit-brand{font-size:16px;line-height:1.3;white-space:nowrap}
+.studio-credit-brand svg{width:13px;height:13px;margin-left:3px;color:#747e62}
+.studio-credit-divider{width:1px;align-self:stretch;background:linear-gradient(transparent,#858f7255,transparent)}
+.studio-signature{font-family:"Studio Signature",cursive;font-size:44px;line-height:1.15;white-space:nowrap}
+@media(max-width:760px){.footer-base .studio-credit{width:100%;padding:12px 15px;gap:11px;margin-top:6px}.studio-credit-eyebrow{font-size:8px;letter-spacing:.5px}.studio-credit-brand{font-size:13px}.studio-signature{font-size:clamp(27px,7.7vw,38px)}}
+@media(max-width:350px){.footer-base .studio-credit{flex-wrap:wrap;gap:7px;text-align:center}.studio-credit-divider{display:none}}
