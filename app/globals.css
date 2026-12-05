@@ -214,3 +214,28 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
   .cinema-panel h1,.cinema-panel h2{font-size:clamp(50px,5.6vw,80px)}
   .cinema-panel p{font-size:18px;margin:15px 0}
 }
+
+/* Center all three hero messages over the continuous film. */
+.continuous-journey .cinema-copy{inset:clamp(145px,18svh,210px) 6vw 100px;justify-items:center;align-items:center;text-align:center}
+.continuous-journey .cinema-panel{width:min(100%,1000px);max-width:1000px;text-align:center}
+.continuous-journey .cinema-panel p{margin-left:auto;margin-right:auto}
+.continuous-journey .film-wash,
+.continuous-journey[data-chapter="1"] .film-wash,
+.continuous-journey[data-chapter="2"] .film-wash{
+  background:radial-gradient(ellipse at 50% 52%,#faf8f4e6 0%,#faf8f4c7 24%,#faf8f480 43%,#faf8f41a 71%,transparent 100%)
+}
+.continuous-journey.still .cinema-copy{inset:auto}
+.continuous-journey.still .cinema-panel{margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+  .continuous-journey .cinema-copy{inset:145px 6vw 92px}
+  .continuous-journey .film-wash,
+  .continuous-journey[data-chapter="1"] .film-wash,
+  .continuous-journey[data-chapter="2"] .film-wash{
+    background:radial-gradient(ellipse at 50% 53%,#faf8f4ed 0%,#faf8f4d9 32%,#faf8f48c 54%,#faf8f41a 82%,transparent 100%)
+  }
+  .continuous-journey.still .cinema-copy{inset:auto}
+}
+@media(max-height:740px){
+  .continuous-journey .cinema-copy{top:120px;bottom:76px}
+  .continuous-journey.still .cinema-copy{inset:auto}
+}
