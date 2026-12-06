@@ -256,3 +256,61 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 .studio-signature{font-family:"Studio Signature",cursive;font-size:44px;line-height:1.15;white-space:nowrap}
 @media(max-width:760px){.footer-base .studio-credit{width:100%;padding:12px 15px;gap:11px;margin-top:6px}.studio-credit-eyebrow{font-size:8px;letter-spacing:.5px}.studio-credit-brand{font-size:13px}.studio-signature{font-size:clamp(27px,7.7vw,38px)}}
 @media(max-width:350px){.footer-base .studio-credit{flex-wrap:wrap;gap:7px;text-align:center}.studio-credit-divider{display:none}}
+
+/* Nik Supports footer */
+.site-footer.nik-footer{background:#193b2b;color:#faf8f4;padding:clamp(48px,6vw,90px) 6vw 26px;border-top:0}
+.nik-footer-main{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(140px,.75fr) minmax(190px,1fr) minmax(210px,1fr);gap:clamp(24px,4vw,70px);align-items:start;padding-bottom:54px}
+.nik-footer-brand>a{display:inline-flex;align-items:center;justify-content:center;width:118px;height:118px;background:#faf8f4;border-radius:8px}
+.nik-footer-brand .brand-logo{width:106px;height:106px}
+.nik-footer-brand p{font:italic clamp(23px,2.2vw,35px)/1.15 Georgia,serif;margin:18px 0 13px}
+.nik-footer-brand>span,.nik-footer-contact p,.nik-footer-contact>span{font-size:14px;line-height:1.55;color:#e1e9da}
+.nik-footer-links{display:flex;flex-direction:column;gap:13px;min-width:0}
+.nik-footer-links h2{font:600 13px/1.3 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#dfc4b3;margin:10px 0 8px}
+.nik-footer-links>a{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.nik-footer-links>a:hover,.nik-footer-policies a:hover{text-decoration:underline;text-underline-offset:4px}
+.nik-footer-links>a svg,.nik-footer-policies a svg{width:13px;height:13px}
+.nik-footer-contact p{margin:3px 0}
+.nik-footer-policies{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;padding:24px 0 32px;border-top:1px solid #faf8f440}
+.nik-footer-policies details{min-width:0}
+.nik-footer-policies summary{font-size:16px;cursor:pointer;line-height:1.4}
+.nik-footer-policies p{font-size:14px;line-height:1.6;color:#e1e9da;margin:15px 0 0}
+.nik-footer-policies a{color:#f1d8c8;text-decoration:underline;text-underline-offset:3px}
+.nik-footer-values{display:grid;grid-template-columns:1fr 1fr;gap:35px 55px;padding:clamp(24px,4vw,48px);background:#e8eee3;color:#193b2b;border-radius:12px}
+.nik-footer-values h2{font:600 clamp(23px,2.4vw,34px)/1.15 'Manrope',sans-serif;letter-spacing:-.04em;margin:0 0 14px}
+.nik-footer-values p{font-size:16px;line-height:1.65;margin:0;max-width:680px}
+.nik-footer-recognition{grid-column:1/-1;display:flex;gap:clamp(20px,5vw,65px);justify-content:center;padding-top:24px;border-top:1px solid #193b2b25}
+.nik-footer-mark{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0;width:140px}
+.nik-footer-mark>span{font-weight:500;font-size:13px;line-height:1.35}
+.nik-footer-flag{width:78px;height:52px;border-radius:3px;display:block;box-shadow:0 2px 5px #193b2b18}
+.nik-footer-islander{display:grid;place-items:center;width:78px;height:52px;border-radius:3px;border:1px solid #858f72;background:#faf8f4;text-align:center}
+.nik-footer-islander span{font-size:11px;font-weight:600;line-height:1.2}
+.nik-footer .nik-footer-base{margin-top:36px;padding-top:20px;border-top:1px solid #faf8f440;color:#e1e9da}
+.nik-footer-base>a:not(.studio-credit){white-space:nowrap}
+.nik-footer-base>a:not(.studio-credit) svg{width:16px;height:16px;vertical-align:middle}
+@media(max-width:1100px){.nik-footer-main{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:760px){
+ .site-footer.nik-footer{padding:38px 6vw 24px}
+ .nik-footer-main{gap:32px 22px;padding-bottom:35px}
+ .nik-footer-brand{grid-column:1/-1}
+ .nik-footer-brand>a{width:100px;height:100px}
+ .nik-footer-brand .brand-logo{width:90px;height:90px}
+ .nik-footer-links h2{font-size:12px;margin:0 0 4px}
+ .nik-footer-links>a{font-size:15px;line-height:1.5}
+ .nik-footer-contact{grid-column:1/-1}
+ .nik-footer-policies{grid-template-columns:1fr;gap:18px;padding:24px 0}
+ .nik-footer-values{grid-template-columns:1fr;gap:26px;padding:24px 19px}
+ .nik-footer-values p{font-size:15px;line-height:1.6}
+ .nik-footer-recognition{gap:10px;padding-top:20px}
+ .nik-footer-mark{flex:1;width:auto}
+ .nik-footer-flag,.nik-footer-islander{width:63px;height:42px}
+ .nik-footer-mark>span{font-size:10px}
+ .nik-footer-islander span{font-size:10px}
+ .nik-footer .nik-footer-base{margin-top:26px}
+}
+@media(max-width:450px){
+ .nik-footer .studio-credit{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:26px;text-align:center}
+ .nik-footer .studio-credit-eyebrow{font-size:10px;letter-spacing:.7px}
+ .nik-footer .studio-credit-brand{font-size:14px}
+ .nik-footer .studio-credit-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,#858f7255,transparent)}
+ .nik-footer .studio-signature{font-size:35px}
+}
