@@ -64,26 +64,8 @@ export default function Footer() {
           <h2>Everyone is welcome.</h2>
           <p>We welcome LGBTQIA+ communities, neurodivergent people, and people of all cultures, faiths, abilities and backgrounds. We respect your identity, pronouns, choices and the people who matter to you.</p>
         </div>
-        <div className="nik-footer-recognition" aria-label="Recognition of First Nations and LGBTQIA+ communities">
-          <div className="nik-footer-mark">
-            <svg className="nik-footer-flag" viewBox="0 0 90 60" role="img" aria-label="Australian Aboriginal flag">
-              <path fill="#000" d="M0 0h90v30H0z"/>
-              <path fill="#e31b23" d="M0 30h90v30H0z"/>
-              <circle cx="45" cy="30" r="15" fill="#ffcd00"/>
-            </svg>
-            <span>Aboriginal peoples</span>
-          </div>
-          <div className="nik-footer-mark">
-            <a className="nik-footer-islander" href="https://tsirc.qld.gov.au/about-us/our-region/torres-strait-islander-flag/" target="_blank" rel="noopener noreferrer" aria-label="Learn about the Torres Strait Islander flag"><span>Torres Strait<br/>Islander</span></a>
-            <span>Torres Strait Islander peoples</span>
-          </div>
-          <div className="nik-footer-mark">
-            <svg className="nik-footer-flag" viewBox="0 0 90 60" role="img" aria-label="Rainbow Pride flag">
-              <path fill="#e40303" d="M0 0h90v10H0z"/><path fill="#ff8c00" d="M0 10h90v10H0z"/><path fill="#ffed00" d="M0 20h90v10H0z"/>
-              <path fill="#008026" d="M0 30h90v10H0z"/><path fill="#004dff" d="M0 40h90v10H0z"/><path fill="#750787" d="M0 50h90v10H0z"/>
-            </svg>
-            <span>LGBTQIA+ communities</span>
-          </div>
+        <div className="nik-footer-recognition">
+          <img className="nik-footer-flag-strip" src="/nik-inclusive-flags.svg" width={442} height={130} alt="Australian Aboriginal flag, Torres Strait Islander flag and Intersex-Inclusive Pride flag"/>
         </div>
       </div>
 
