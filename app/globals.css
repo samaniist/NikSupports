@@ -317,3 +317,98 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 
 .nik-footer .nik-footer-flag-strip{display:block;width:min(100%,360px);height:auto;margin:0 auto}
 @media(max-width:760px){.nik-footer .nik-footer-flag-strip{width:min(100%,280px)}}
+
+/* The team journal — an editorial, readable extension of the Nik Supports identity. */
+.home-team-link{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+.home-team-link:hover{text-decoration:underline;text-underline-offset:5px}
+.team-header-nav{display:flex;gap:clamp(20px,3vw,52px);align-items:center;font-size:15px;font-weight:500}
+.team-header-nav a[aria-current]{border-bottom:1px solid var(--accent);padding-bottom:4px}
+.team-page{background:var(--paper);color:var(--ink)}
+.team-page a:focus-visible,.team-header a:focus-visible{outline-offset:6px}
+.team-hero{min-height:95svh;padding:clamp(158px,18vh,220px) 7vw 80px;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5vw;overflow:hidden;background:radial-gradient(ellipse at 81% 37%,#dfe7d9 0%,#faf8f4 58%)}
+.team-hero-copy p{font-size:17px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 32px}
+.team-hero h1{font-size:clamp(74px,8.6vw,155px);letter-spacing:-.08em;line-height:.99}
+.team-person-link{display:inline-flex;align-items:center;gap:20px;border-bottom:1px solid var(--accent);padding:12px 0;font-weight:600;font-size:17px;color:var(--accent);margin-top:34px}
+.team-person-link svg{width:18px;height:18px;transition:transform .25s}
+.team-person-link:hover svg{transform:translate(3px,-3px)}
+.team-hero-art{position:relative;aspect-ratio:1;max-width:660px;width:100%;margin:auto;isolation:isolate}
+.team-hero-ring{position:absolute;border:1px solid #858f7270;border-radius:50%;inset:8%;pointer-events:none}
+.team-hero-ring-inner{inset:23%;border-style:dashed;transform:rotate(-12deg)}
+.team-hero-centre{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic clamp(26px,3.2vw,58px) Georgia,serif;color:#375b43}
+.team-hero-orb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:25%;aspect-ratio:1;border-radius:50%;box-shadow:0 17px 50px #193b2b18;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;z-index:1}
+.team-hero-orb:hover,.team-hero-orb:focus-visible{transform:scale(1.10) translateY(-5px);box-shadow:0 24px 58px #193b2b35;z-index:2}
+.team-hero-orb span{font:italic clamp(25px,3.6vw,59px)/1 Georgia,serif;letter-spacing:-.08em}
+.team-hero-orb small{font:500 clamp(12px,1.1vw,18px)/1.2 'DM Sans',sans-serif}
+.team-hero-orb-1{left:37.5%;top:0}.team-hero-orb-2{right:2%;top:29%}.team-hero-orb-3{right:15%;bottom:2%}.team-hero-orb-4{left:15%;bottom:2%}.team-hero-orb-5{left:2%;top:29%}
+.team-orb-forest,.team-monogram-forest{--tile:#193b2b;--tile-ink:#faf8f4;--tile-accent:#858f72}
+.team-orb-sage,.team-monogram-sage{--tile:#b8c2a6;--tile-ink:#193b2b;--tile-accent:#faf8f4}
+.team-orb-peach,.team-monogram-peach{--tile:#dcb5a3;--tile-ink:#193b2b;--tile-accent:#858f72}
+.team-orb-ink,.team-monogram-ink{--tile:#375b43;--tile-ink:#faf8f4;--tile-accent:#dcb5a3}
+.team-orb-olive,.team-monogram-olive{--tile:#858f72;--tile-ink:#193b2b;--tile-accent:#faf8f4}
+.team-hero-orb,.team-monogram{background:var(--tile);color:var(--tile-ink)}
+.team-directory{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,3.25fr);gap:clamp(35px,6vw,100px);padding:100px 7vw 110px;border-top:1px solid #193b2b25;max-width:1800px;margin:auto;align-items:start}
+.team-index{position:sticky;top:145px;padding-top:6px}
+.team-index-label{font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:1.5px;margin:0 0 16px;color:#4d5a46}
+.team-index nav{display:grid;gap:0;border-top:1px solid #193b2b25}
+.team-index a{display:grid;grid-template-columns:28px 1fr 18px;align-items:start;gap:9px;padding:17px 8px;border-bottom:1px solid #193b2b25;transition:background .2s,color .2s}
+.team-index a:hover,.team-index a.team-index-active{background:#e8eee3;color:#193b2b}
+.team-index-number{font-size:12px;letter-spacing:1px;margin-top:3px;color:#747e62}
+.team-index a strong{font-size:16px;line-height:1.3;display:block;font-weight:600}
+.team-index a small{font-size:12px;line-height:1.4;display:block;margin-top:5px;color:#4d5a46}
+.team-index a svg{width:15px;height:15px;margin-top:3px}
+.team-profile{scroll-margin-top:150px;border-bottom:1px solid #193b2b30;padding:0 0 75px;margin-bottom:80px}
+.team-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.team-person-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.56fr);gap:4vw;align-items:center;margin-bottom:45px}
+.team-person-role{display:block;font-size:15px;font-weight:600;color:#375b43;letter-spacing:.5px;margin-bottom:19px}
+.team-person-heading h2{font-size:clamp(45px,5.2vw,91px);line-height:1.02;letter-spacing:-.065em;overflow-wrap:break-word}
+.team-person-heading h2 em{font-size:.82em}
+.team-credentials{font-size:17px;line-height:1.55;max-width:540px;margin:17px 0 0;color:#375b43;font-weight:500}
+.team-details{font-size:14px;line-height:1.55;margin:14px 0 0;color:#4d5a46}
+.team-monogram{position:relative;aspect-ratio:1;overflow:hidden;border-radius:49% 49% 12px 12px;display:grid;place-items:center;isolation:isolate}
+.team-monogram>span{font:italic clamp(52px,7vw,105px)/1 Georgia,serif;letter-spacing:-.1em;z-index:1}
+.team-monogram>i{position:absolute;right:10%;bottom:8%;font-size:13px;font-style:normal;letter-spacing:2px;z-index:1}
+.team-monogram-orbit{position:absolute;width:84%;height:84%;border:1px solid var(--tile-accent);border-radius:50%;top:8%;left:8%;opacity:.9}
+.team-monogram-petal{position:absolute;inset:15% -28% -30% 50%;border-radius:50%;background:var(--tile-accent);opacity:.35;transform:rotate(-25deg)}
+.team-profile-sage .team-monogram-petal{transform:rotate(35deg);inset:35% 40% -30% -25%}
+.team-profile-peach .team-monogram-petal{inset:-22% 30% 28% -26%;transform:rotate(-65deg)}
+.team-profile-ink .team-monogram-petal{inset:28% -20% -31% 32%;transform:rotate(45deg)}
+.team-profile-olive .team-monogram-petal{inset:-32% -10% 45% 20%;transform:rotate(25deg)}
+.team-person-bio{max-width:790px}
+.team-person-bio p{font-size:clamp(17px,1.4vw,21px);line-height:1.75;margin:0 0 23px;color:#314a39}
+.team-person-bio p:first-child{font-size:clamp(21px,1.8vw,28px);line-height:1.55;color:var(--ink);font-weight:500}
+.team-person-bio .team-person-link{margin-top:3px}
+.team-closing{background:#e8eee3;padding:clamp(50px,8vw,112px) 7vw;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.team-closing h2{font-size:clamp(44px,6vw,100px);line-height:1;letter-spacing:-.065em}
+@media(max-width:1100px){.team-directory{padding-left:5vw;padding-right:5vw;gap:35px}.team-person-heading{gap:25px}.team-hero{padding-left:6vw;padding-right:6vw}.team-hero h1{font-size:clamp(65px,9vw,105px)}}
+@media(max-width:760px){
+ .home-team-link{font-size:13px}
+ .team-header-nav{gap:13px;font-size:12px}
+ .team-header-nav a:not([aria-current]){display:none}
+ .team-hero{min-height:auto;padding:135px 6vw 45px;display:block}
+ .team-hero-copy p{font-size:13px;margin-bottom:18px}
+ .team-hero h1{font-size:clamp(59px,14vw,94px)}
+ .team-hero-copy .team-person-link{margin-top:20px}
+ .team-hero-art{width:min(100%,400px);margin:26px auto 0}
+ .team-hero-orb span{font-size:clamp(28px,7.5vw,42px)}
+ .team-hero-orb small{font-size:13px}
+ .team-hero-centre{font-size:clamp(28px,8vw,43px)}
+ .team-directory{display:block;padding:30px 6vw 60px}
+ .team-index{position:relative;top:auto;margin:0 0 44px;padding:0}
+ .team-index nav{display:flex;overflow-x:auto;gap:9px;border-top:0;padding:6px 0 10px;scrollbar-width:thin}
+ .team-index a{display:flex;align-items:center;flex:none;gap:8px;padding:11px 14px;border:1px solid #193b2b30;border-radius:30px;white-space:nowrap}
+ .team-index a strong{font-size:14px}
+ .team-index a small,.team-index a svg,.team-index-number{display:none}
+ .team-profile{scroll-margin-top:108px;padding-bottom:42px;margin-bottom:45px}
+ .team-person-heading{grid-template-columns:minmax(0,1fr) 100px;gap:14px;margin-bottom:27px}
+ .team-person-heading h2{font-size:clamp(39px,8.6vw,56px)}
+ .team-person-role{font-size:13px;line-height:1.4;margin-bottom:9px}
+ .team-credentials{font-size:14px;line-height:1.5;margin-top:10px}
+ .team-details{font-size:12px;line-height:1.5}
+ .team-monogram>span{font-size:42px}
+ .team-monogram>i{font-size:10px}
+ .team-person-bio p{font-size:17px;line-height:1.65;margin-bottom:18px}
+ .team-person-bio p:first-child{font-size:20px;line-height:1.55}
+ .team-closing{padding:50px 6vw;align-items:flex-start;flex-direction:column;gap:25px}
+}
+@media(max-width:350px){.home-team-link,.team-header-nav{font-size:11px}.team-header .contact-link,.contact-link{gap:7px;padding-left:12px}.team-person-heading{grid-template-columns:minmax(0,1fr) 84px}.team-person-heading h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.team-hero-orb,.team-person-link svg,.team-index a{transition:none}.team-hero-orb:hover,.team-person-link:hover svg{transform:none}}

@@ -14,7 +14,7 @@ export default function Hero(){
  const [chapter,setChapter]=useState(0);
  useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setMotion(!media.matches);update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[]);
  const open=()=>document.getElementById("start-a-conversation")?.scrollIntoView({behavior:motion?"smooth":"instant",block:"start"});
- return <><a className="skip" href="#main">Skip to content</a><header><a className="brand" href="/" aria-label="Nik Supports home"><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></a><div className="header-note">A little understanding.<br/>A different kind of support.</div><button className="contact-link" onClick={open}>Let’s connect <span><Arrow/></span></button></header>
+ return <><a className="skip" href="#main">Skip to content</a><header><a className="brand" href="/" aria-label="Nik Supports home"><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></a><div className="header-note">A little understanding.<br/>A different kind of support.</div><a className="home-team-link" href="/meet-our-team" aria-label="Meet Our Team">Our team</a><button className="contact-link" onClick={open}>Let’s connect <span><Arrow/></span></button></header>
  <main id="main">
  <section ref={scene} className={`journey continuous-journey ${motion?'':'still'}`} data-chapter={chapter} aria-label="A space to begin at your own pace">
    <div className="stage">
