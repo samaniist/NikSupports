@@ -1,0 +1,3 @@
+export default function SiteHeader() {
+  return <header><a className="brand" href="/" aria-label="Nik Supports home"><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></a><div className="header-note">A little understanding.<br/>A different kind of support.</div><a className="home-team-link" href="/meet-our-team" aria-label="Meet Our Team">Our team</a><a className="contact-link" href="/#start-a-conversation">Let’s connect <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5"/></svg></span></a></header>;
+}

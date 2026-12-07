@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Footer from '../footer';
 import Icon from '../ui-icon';
 import TeamDirectory from './team-directory';
 import { members } from './members';
@@ -12,16 +11,6 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="team-header">
-        <a className="brand" href="/" aria-label="Nik Supports home"><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></a>
-        <nav aria-label="Main navigation" className="team-header-nav">
-          <a href="/">Home</a>
-          <a href="/#support-in-practice">Our Services</a>
-          <a href="/meet-our-team" aria-current="page">Meet Our Team</a>
-        </nav>
-        <a className="contact-link" href="/#start-a-conversation">Let’s connect <span><Icon kind="diagonal"/></span></a>
-      </header>
       <main id="main" className="team-page">
         <section className="team-hero" aria-labelledby="team-title">
           <div className="team-hero-copy">
@@ -42,7 +31,6 @@ export default function TeamPage() {
           <a href="/#start-a-conversation" className="primary">Get in touch <Icon kind="diagonal"/></a>
         </section>
       </main>
-      <Footer/>
     </>
   );
 }

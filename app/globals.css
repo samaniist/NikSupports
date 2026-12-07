@@ -321,10 +321,8 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 /* The team journal — an editorial, readable extension of the Nik Supports identity. */
 .home-team-link{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
 .home-team-link:hover{text-decoration:underline;text-underline-offset:5px}
-.team-header-nav{display:flex;gap:clamp(20px,3vw,52px);align-items:center;font-size:15px;font-weight:500}
-.team-header-nav a[aria-current]{border-bottom:1px solid var(--accent);padding-bottom:4px}
 .team-page{background:var(--paper);color:var(--ink)}
-.team-page a:focus-visible,.team-header a:focus-visible{outline-offset:6px}
+.team-page a:focus-visible{outline-offset:6px}
 .team-hero{min-height:95svh;padding:clamp(158px,18vh,220px) 7vw 80px;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5vw;overflow:hidden;background:radial-gradient(ellipse at 81% 37%,#dfe7d9 0%,#faf8f4 58%)}
 .team-hero-copy p{font-size:17px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 32px}
 .team-hero h1{font-size:clamp(74px,8.6vw,155px);letter-spacing:-.08em;line-height:.99}
@@ -382,8 +380,6 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
 @media(max-width:1100px){.team-directory{padding-left:5vw;padding-right:5vw;gap:35px}.team-person-heading{gap:25px}.team-hero{padding-left:6vw;padding-right:6vw}.team-hero h1{font-size:clamp(65px,9vw,105px)}}
 @media(max-width:760px){
  .home-team-link{font-size:13px}
- .team-header-nav{gap:13px;font-size:12px}
- .team-header-nav a:not([aria-current]){display:none}
  .team-hero{min-height:auto;padding:135px 6vw 45px;display:block}
  .team-hero-copy p{font-size:13px;margin-bottom:18px}
  .team-hero h1{font-size:clamp(59px,14vw,94px)}
@@ -410,5 +406,5 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
  .team-person-bio p:first-child{font-size:20px;line-height:1.55}
  .team-closing{padding:50px 6vw;align-items:flex-start;flex-direction:column;gap:25px}
 }
-@media(max-width:350px){.home-team-link,.team-header-nav{font-size:11px}.team-header .contact-link,.contact-link{gap:7px;padding-left:12px}.team-person-heading{grid-template-columns:minmax(0,1fr) 84px}.team-person-heading h2{font-size:36px}}
+@media(max-width:350px){.home-team-link{font-size:11px}.contact-link{gap:7px;padding-left:12px}.team-person-heading{grid-template-columns:minmax(0,1fr) 84px}.team-person-heading h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.team-hero-orb,.team-person-link svg,.team-index a{transition:none}.team-hero-orb:hover,.team-person-link:hover svg{transform:none}}

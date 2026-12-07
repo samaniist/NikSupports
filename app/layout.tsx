@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import SiteHeader from './site-header';
+import Footer from './footer';
 export const metadata: Metadata = { title: 'Nik Supports — At your pace.', description: 'Thoughtful behaviour support, coordination and psychosocial recovery. We take the time to understand you.' };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html>; }
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><SiteHeader/>{children}<Footer/></body></html>; }
