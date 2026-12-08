@@ -1,4 +1,5 @@
 import Icon from './ui-icon';
+import { siteLinks } from './site-navigation';
 
 const supportLinks = [
   'Positive Behaviour Support',
@@ -11,7 +12,7 @@ export default function Footer() {
     <footer className="site-footer nik-footer" id="site-footer">
       <div className="nik-footer-main">
         <div className="nik-footer-brand">
-          <a href="/" aria-label="Nik Supports home">
+          <a href={siteLinks.home} aria-label="Nik Supports home">
             <img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/>
           </a>
           <p>Space to be yourself.<br/>Support to move forward.</p>
@@ -19,17 +20,17 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer navigation" className="nik-footer-links">
           <h2>Explore</h2>
-          <a href="/">Home</a>
-          <a href="/meet-our-team">Meet Our Team</a>
-          <a href="/#support-in-practice">Our Services</a>
-          <a href="/#before-hello">Getting Started &amp; FAQs</a>
-          <a href="/#start-a-conversation">Contact Us</a>
-          <a href="/#start-a-conversation">Make a Referral <Icon kind="diagonal"/></a>
+          <a href={siteLinks.home}>Home</a>
+          <a href={siteLinks.team}>Meet Our Team</a>
+          <a href={siteLinks.services}>Our Services</a>
+          <a href={siteLinks.gettingStarted}>Getting Started &amp; FAQs</a>
+          <a href={siteLinks.contact}>Contact Us</a>
+          <a href={siteLinks.referral}>Make a Referral <Icon kind="diagonal"/></a>
         </nav>
         <nav aria-label="Support services" className="nik-footer-links">
           <h2>Our support</h2>
-          {supportLinks.map(service => <a key={service} href="/#support-in-practice">{service}</a>)}
-          <a href="/#start-a-conversation">Ask about other supports <Icon kind="diagonal"/></a>
+          {supportLinks.map(service => <a key={service} href={siteLinks.services}>{service}</a>)}
+          <a href={siteLinks.contact}>Ask about other supports <Icon kind="diagonal"/></a>
         </nav>
         <div className="nik-footer-links nik-footer-contact">
           <h2>Get in touch</h2>
