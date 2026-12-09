@@ -1,10 +1,11 @@
 import Icon from './ui-icon';
 import { siteLinks } from './site-navigation';
+import { servicePath } from './our-services/service-data';
 
 const supportLinks = [
-  'Positive Behaviour Support',
-  'Support Coordination',
-  'Psychosocial Recovery Coaching',
+  {label:'Positive Behaviour Support', id:'positive-behaviour-support'},
+  {label:'Support Coordination', id:'support-coordination'},
+  {label:'Psychosocial Recovery Coaching', id:'psychosocial-recovery-coaching'},
 ];
 
 export default function Footer() {
@@ -29,7 +30,7 @@ export default function Footer() {
         </nav>
         <nav aria-label="Support services" className="nik-footer-links">
           <h2>Our support</h2>
-          {supportLinks.map(service => <a key={service} href={siteLinks.services}>{service}</a>)}
+          {supportLinks.map(service => <a key={service.id} href={servicePath(service.id)}>{service.label}</a>)}
           <a href={siteLinks.contact}>Ask about other supports <Icon kind="diagonal"/></a>
         </nav>
         <div className="nik-footer-links nik-footer-contact">

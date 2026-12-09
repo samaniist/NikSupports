@@ -1,8 +1,10 @@
+import { serviceGroups, servicePath } from './our-services/service-data';
+
 /** Live destinations are centralised so new pages can be connected without changing the menu. */
 export const siteLinks = {
   home: '/',
   team: '/meet-our-team',
-  services: '/#support-in-practice',
+  services: '/our-services',
   gettingStarted: '/#before-hello',
   contact: '/#start-a-conversation',
   referral: '/#start-a-conversation',
@@ -21,9 +23,7 @@ export const primaryNavigation: NavigationItem[] = [
     {links: [{label: 'Our Story'}, {label: 'Our Vision & Mission'}, {label: 'Meet Our Team', href: siteLinks.team}, {label: 'Our Cute Moments'}]},
   ]},
   {id: 'services', label: 'Our Services', description: 'Find support that fits your life, your needs and your goals.', sections: [
-    {title: 'Explore our support', links: [{label: 'All Services', href: siteLinks.services}, {label: 'Positive Behaviour Support'}, {label: 'Support Coordination & Specialist Support Coordination — Level 3'}, {label: 'Psychosocial Recovery Coaching'}]},
-    {title: 'Therapy & allied health', links: [{label: 'Therapy Assistance & Allied Health Assistance'}, {label: 'Occupational Therapy'}, {label: 'Speech Pathology'}, {label: 'Social Work'}, {label: 'Key Worker Support'}]},
-    {title: 'Everyday life & community', links: [{label: 'Support Workers & Daily Living Support'}, {label: 'Social & Community Participation'}, {label: 'Habit Coaching & Everyday Skills'}, {label: 'Day Programs, Groups & Activities'}, {label: 'Cleaning & Gardening'}, {label: 'Life Transitions, Study & Employment Support'}]},
+    ...serviceGroups.map((group,index)=>({title: group.title, links: [...(index===0 ? [{label: 'All Services', href: siteLinks.services}] : []), ...group.items.map(item=>({label:item.title,href:servicePath(item.id)}))]})),
   ]},
   {id: 'getting-started', label: 'Getting Started', description: 'You don’t need to have everything worked out before you reach out.', sections: [
     {title: 'Your first steps', links: [{label: 'Your First Conversation', href: siteLinks.gettingStarted}, {label: 'Where We Work'}, {label: 'Assessments & Supporting Reports'}, {label: 'Help Applying for the NDIS'}]},
