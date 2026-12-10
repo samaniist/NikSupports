@@ -22,6 +22,7 @@ export default function Footer() {
         <nav aria-label="Footer navigation" className="nik-footer-links">
           <h2>Explore</h2>
           <a href={siteLinks.home}>Home</a>
+          <a href={siteLinks.about}>About Us</a>
           <a href={siteLinks.team}>Meet Our Team</a>
           <a href={siteLinks.services}>Our Services</a>
           <a href={siteLinks.gettingStarted}>Getting Started &amp; FAQs</a>

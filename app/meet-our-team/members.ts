@@ -89,4 +89,20 @@ export const members = [
       'And if you leave asking when we’re doing it again, you’ve probably made my day.',
     ],
   },
+  {
+    id: 'paul',
+    name: 'Paul Cott',
+    first: 'Paul',
+    initials: 'PC',
+    role: 'External Legal Consultant',
+    credentials: '',
+    details: '',
+    colour: 'sand',
+    bio: [
+      'Paul runs his own legal practice and supports Nik Supports with legal advice. He’s someone we’re very grateful to have alongside us, bringing professional knowledge, kindness and a reassuring presence to conversations that can sometimes feel a little daunting.',
+      'When we need help understanding an agreement, working through a question or deciding what to do next, Paul is a trusted person we turn to. We value the time and care he gives us, and the way he helps us feel comfortable asking questions.',
+      'What we appreciate just as much is the person behind the advice. Paul is warm, thoughtful and approachable. He brings a human touch to his work, and that means a great deal to our team.',
+      'We have a very soft spot for Paul. His guidance helps us look after the business behind your support, and we’re glad to have his experience and care in our corner.',
+    ],
+  },
 ];
