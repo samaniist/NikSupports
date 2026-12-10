@@ -55,7 +55,7 @@ export default function TeamDirectory() {
             </div>
             <div className="team-person-bio">
               {member.bio.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-              {member.id === 'nikoo' && <a className="team-person-link" href="/#start-a-conversation">Get in touch with Nikoo <Icon kind="diagonal"/></a>}
+              {member.id === 'nikoo' && <a className="team-person-link" href="/meet-nikoo">More about Nikoo <Icon kind="diagonal"/></a>}
             </div>
           </article>
         ))}

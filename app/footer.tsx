@@ -23,10 +23,12 @@ export default function Footer() {
           <h2>Explore</h2>
           <a href={siteLinks.home}>Home</a>
           <a href={siteLinks.about}>About Us</a>
+          <a href={siteLinks.nikoo}>Meet Nikoo</a>
           <a href={siteLinks.team}>Meet Our Team</a>
           <a href={siteLinks.moments}>Our Cute Moments</a>
           <a href={siteLinks.resources}>Free Resources</a>
           <a href={siteLinks.services}>Our Services</a>
+          <a href={siteLinks.areas}>Service Areas &amp; Availability</a>
           <a href={siteLinks.gettingStarted}>Getting Started &amp; FAQs</a>
           <a href={siteLinks.contact}>Contact Us</a>
           <a href={siteLinks.referral}>Make a Referral <Icon kind="diagonal"/></a>
@@ -48,15 +50,18 @@ export default function Footer() {
       <div className="nik-footer-policies">
         <details id="feedback-complaints">
           <summary>Feedback &amp; Complaints</summary>
+          <p><a href={siteLinks.feedback}>Visit Feedback &amp; Complaints <Icon kind="diagonal"/></a></p>
           <p>You can tell us what worked, what felt uncomfortable or what you would like us to do differently. You can email us, tell a team member you trust, or contact the independent NDIS Quality and Safeguards Commission.</p>
           <p><a href="mailto:admin@niksupports.com?subject=Feedback%20or%20complaint">Contact Nik Supports</a> · <a href="https://www.ndiscommission.gov.au/complaints/report" target="_blank" rel="noopener noreferrer">Independent complaints service <Icon kind="diagonal"/></a></p>
         </details>
         <details id="privacy">
           <summary>Privacy</summary>
+          <p><a href={siteLinks.privacy}>Read website privacy <Icon kind="diagonal"/></a></p>
           <p>Online enquiries are delivered by email to Nik Supports and its website administrator. Please avoid sending sensitive health details or documents through the website. Ask Nik Supports about its privacy practices before sharing such information.</p>
         </details>
         <details id="accessibility">
           <summary>Accessibility</summary>
+          <p><a href={siteLinks.accessibility}>Accessibility information <Icon kind="diagonal"/></a></p>
           <p>Use the Reduce motion control on the home page to turn off scroll-driven scenes. Navigate with a keyboard, contact us by email or phone, and let us know how you would prefer to communicate.</p>
         </details>
       </div>

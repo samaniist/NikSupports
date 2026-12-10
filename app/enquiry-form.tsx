@@ -17,7 +17,7 @@ export default function EnquiryForm({kind}:{kind:'contact'|'referral'}){
  {kind==='referral'&&<label>What support are you looking for? <span>(optional)</span><select value={service} onChange={e=>setService(e.target.value)}><option value="">I’m not sure yet</option>{serviceGroups.flatMap(g=>[...g.items]).map(s=><option key={s.id}>{s.title}</option>)}</select></label>}
  {kind==='referral'&&path==='professional'&&<label>Organisation <span>(optional)</span><input name="organisation" autoComplete="organization" maxLength={160}/></label>}
  <label>Anything else you’d like us to know? <span>(optional)</span><textarea name="message" rows={4} maxLength={1000}/></label>
- <p className="enquiry-note">Please don’t include diagnoses, medical records, NDIS numbers or another person’s identifying information. We can discuss those privately later. Your enquiry is delivered to the Nik Supports inbox and its website administrator.</p>
+ <p className="enquiry-note">Please don’t include diagnoses, medical records, NDIS numbers or another person’s identifying information. We can discuss those privately later. Your enquiry is delivered to the Nik Supports inbox and its website administrator. <a href="/privacy">Website privacy</a>.</p>
  <div className="enquiry-honey" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
  {kind==='referral'&&path!=='self'&&<label className="enquiry-check"><input type="checkbox" name="permission" required/>I have permission to make this enquiry on their behalf.</label>}
  <label className="enquiry-check"><input type="checkbox" name="consent" required/>I agree to be contacted about this enquiry.</label>

@@ -1,0 +1,19 @@
+'use client';
+import {useEffect,useState} from 'react';
+import Icon from '../ui-icon';
+export default function FeedbackForm(){
+ const [method,setMethod]=useState('none'),[available,setAvailable]=useState(false),[status,setStatus]=useState(''),[sent,setSent]=useState(false),[sending,setSending]=useState(false);
+ useEffect(()=>{fetch('/api/enquiry',{cache:'no-store'}).then(r=>r.json()).then(d=>setAvailable(d.available===true)).catch(()=>setAvailable(false));},[]);
+ async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSending(true);setStatus('');const f=new FormData(e.currentTarget);try{const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(f),kind:'feedback',method,consent:f.get('consent')==='on'})});const d=await r.json();setStatus(d.message);setSent(r.ok)}catch{setStatus('Unable to send. Please use the direct contact options.')}finally{setSending(false)}}
+ return <div className="enquiry-panel" id="feedback-form">{sent?<div className="feedback-success" role="status"><h2>Thank you for speaking up.</h2><p>{status}</p><p>{method==='none'?'You chose not to provide a way to contact you, so we cannot reply directly.':'You’ve told us how it is safe to contact you.'}</p></div>:<form className="enquiry-fields feedback-fields" onSubmit={submit}>
+ <h2>Tell us what matters.</h2><label>What would you like to share?<select name="path" required defaultValue=""><option value="" disabled>Choose one</option><option value="compliment">A compliment</option><option value="suggestion">A suggestion</option><option value="complaint">A concern or complaint</option></select></label>
+ <label>Your feedback<textarea name="message" required maxLength={1000} rows={6}/></label>
+ <fieldset><legend>Is it safe for us to contact you?</legend><div className="feedback-methods">{[{id:'none',label:'No — I prefer not to give my contact details'},{id:'email',label:'Yes — by email'},{id:'phone',label:'Yes — by phone'}].map(m=><label key={m.id}><input type="radio" name="safe-method" checked={method===m.id} onChange={()=>setMethod(m.id)}/>{m.label}</label>)}</div></fieldset>
+ {method!=='none'&&<><label>Your name <span>(optional)</span><input name="name" maxLength={120} autoComplete="name"/></label><label key={method}>{method==='email'?'Email address':'Phone number'}<input name="contact" required type={method==='email'?'email':'tel'} maxLength={160} autoComplete={method==='email'?'email':'tel'}/></label><label>Anything we should know about contacting you safely? <span>(optional)</span><input name="safeContact" maxLength={180} placeholder="For example, please do not leave a voicemail"/></label></>}
+ <div className="enquiry-honey" aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1}/></label></div>
+ <p className="enquiry-note">Your message goes to the Nik Supports administration inbox through the website’s email delivery account. The website administrator can technically access sent messages. You can leave your name and contact details out, but website and email providers may process technical information. Please do not include medical records, NDIS numbers or identifying details of other people. <a href="/privacy">Website privacy</a>.</p>
+ <label className="enquiry-check"><input type="checkbox" name="consent" required/>I understand how my feedback will be delivered.</label>
+ {!available&&<p className="enquiry-note">If the online form is unavailable, please use the contact options or the independent complaints service.</p>}
+ <button className="primary" type="submit" disabled={!available||sending}>{sending?'Sending…':'Send my feedback'} <Icon kind="diagonal"/></button>{status&&<p className="enquiry-status" role="status">{status}</p>}
+ </form>}</div>
+}
