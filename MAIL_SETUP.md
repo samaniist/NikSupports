@@ -1,0 +1,2 @@
+# Website enquiries
+The server sends contact and referral messages from swallper@gmail.com to admin@niksupports.com, with a copy to swallper@gmail.com. Configure NIK_GMAIL_APP_PASSWORD as a sensitive Production environment variable on Vercel (a Google app password, not the usual login password). Never commit it. Redeploy after setting the variable. The form reports unavailability until configured.

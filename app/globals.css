@@ -634,3 +634,46 @@ h1{font-size:clamp(58px,11.8vw,90px)}.intro{top:23%;left:6vw;right:4vw}.intro p{
  .guide-location{display:block;padding:25px}.guide-location h3{font-size:43px}.guide-map-art{width:170px;margin:20px auto 0}.guide-map-art span{font-size:29px}.guide-assessment-list{grid-template-columns:1fr}.guide-assessment-list span{font-size:19px;padding:19px}.guide-callout,.guide-agreement{padding:25px}.guide-callout p{font-size:23px}.guide-agreement li{font-size:19px}.guide-choices article{padding:23px}.guide-choices p{font-size:19px}.guide-answers summary{font-size:23px;padding:22px 0;gap:17px}.guide-answers details>div{padding-right:0}.guide-answers details p{font-size:19px}.guide-closing{display:block;padding:60px 6vw}.guide-closing .primary{margin-top:27px}.hello-full-answer{padding-right:0}.hello-full-answer p{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.guide-hero-map nav>a,.guide-index nav>a,.guide-action,.guide-plus::after{transition:none}.guide-hero-map nav>a:hover{padding-left:0}}
+
+/* Contact and referral — shared editorial layout */
+.enquiry-page{padding:160px 7vw 100px;max-width:1700px;margin:auto}
+.enquiry-intro{padding:4vw 0 6vw;border-bottom:1px solid #193b2b30;display:grid;grid-template-columns:1.65fr 1fr;gap:2rem;align-items:end}
+.enquiry-kicker{grid-column:1/-1;font-size:16px;font-weight:600;color:#51654c;margin:0;text-transform:uppercase;letter-spacing:.08em}
+.enquiry-intro h1{font-size:clamp(48px,6.5vw,102px);line-height:1.04}
+.enquiry-intro>p:last-child{font-size:clamp(19px,2vw,26px);line-height:1.5;margin:0;max-width:38ch}
+.enquiry-body{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.65fr);gap:6vw;padding-top:48px;align-items:start}
+.enquiry-aside{display:grid;gap:30px;padding:10px 0}
+.enquiry-aside>div{padding-bottom:24px;border-bottom:1px solid #193b2b30}
+.enquiry-aside h2{font-size:35px;margin-bottom:20px}
+.enquiry-aside h3{font-size:22px;margin:0 0 14px;font-weight:500}
+.enquiry-aside a{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;overflow-wrap:anywhere;margin:12px 0}
+.enquiry-aside a svg{flex-shrink:0;width:18px}
+.enquiry-aside p{font-size:17px;line-height:1.55}
+.enquiry-panel{background:#f0f0e7;padding:clamp(22px,4vw,55px);border-radius:3px}
+.enquiry-panel fieldset{border:0;padding:0;margin:0;min-width:0}
+.enquiry-choices legend{font-size:26px;line-height:1.2;margin-bottom:20px;font-weight:600}
+.enquiry-choices>label{display:flex;align-items:center;gap:15px;padding:20px 14px;background:#faf8f4;border:1px solid #c7ccbc;margin-bottom:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.enquiry-choices>label.selected{background:#dce4d5;border-color:#375b43}
+.enquiry-choices input,.enquiry-methods input,.enquiry-check input{accent-color:#375b43;width:18px;height:18px;flex-shrink:0}
+.enquiry-number{font-size:14px;color:#52654f}
+.enquiry-choices strong,.enquiry-choices small{display:block}
+.enquiry-choices strong{font-size:20px;font-weight:600}
+.enquiry-choices small{font-size:16px;line-height:1.4;margin-top:5px}
+.enquiry-choices svg{margin-left:auto;flex-shrink:0}
+.enquiry-fields{display:grid;gap:21px;margin-top:26px}
+.enquiry-fields h2{font-size:clamp(30px,3vw,46px);margin:0 0 5px}
+.enquiry-fields>label,.enquiry-fields legend{font-size:17px;font-weight:600}
+.enquiry-fields label span{font-weight:400;color:#53644f}
+.enquiry-fields input:not([type=radio]):not([type=checkbox]),.enquiry-fields select,.enquiry-fields textarea{display:block;width:100%;margin-top:9px;background:#faf8f4;border:1px solid #9cae97;border-radius:2px;padding:13px;font:inherit;font-weight:400;font-size:17px;color:#193b2b;min-height:48px}
+.enquiry-fields textarea{resize:vertical}
+.enquiry-fields :focus-visible,.enquiry-choices :focus-visible{outline:2px solid #375b43;outline-offset:3px}
+.enquiry-methods{display:flex;gap:25px;margin-top:10px}
+.enquiry-methods label,.enquiry-check{display:flex;align-items:center;gap:9px;line-height:1.5}
+.enquiry-note,.enquiry-status{font-size:16px;line-height:1.55;margin:0}
+.enquiry-note a{text-decoration:underline}
+.enquiry-status{padding:15px;background:#faf8f4;margin-top:20px}
+.enquiry-fields button:disabled{opacity:.55;cursor:not-allowed}
+.enquiry-honey{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+.home-referral-choice{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0;border-bottom:1px solid currentColor;font-size:clamp(22px,3vw,38px);line-height:1.2}
+.home-referral-choice:hover{opacity:.7}
+@media(max-width:760px){.enquiry-page{padding:120px 5vw 65px}.enquiry-intro{grid-template-columns:1fr;gap:22px;padding-bottom:38px}.enquiry-intro h1{font-size:clamp(44px,11vw,68px)}.enquiry-body{grid-template-columns:1fr;gap:28px;padding-top:24px}.enquiry-panel{grid-row:1;padding:20px 15px}.enquiry-choices>label{gap:9px;padding:15px 10px}.enquiry-choices strong{font-size:18px}.enquiry-number{display:none}.enquiry-aside{padding:0}.enquiry-choices svg{width:18px}.enquiry-fields button{width:100%}}

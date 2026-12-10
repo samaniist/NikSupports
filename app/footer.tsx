@@ -53,7 +53,7 @@ export default function Footer() {
         </details>
         <details id="privacy">
           <summary>Privacy</summary>
-          <p>This website prepares an email on your device. It does not submit your details to the website. If you send the draft, your email service handles delivery. Ask Nik Supports about its privacy practices before sharing sensitive details.</p>
+          <p>Online enquiries are delivered by email to Nik Supports and its website administrator. Please avoid sending sensitive health details or documents through the website. Ask Nik Supports about its privacy practices before sharing such information.</p>
         </details>
         <details id="accessibility">
           <summary>Accessibility</summary>
