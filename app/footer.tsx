@@ -24,6 +24,8 @@ export default function Footer() {
           <a href={siteLinks.home}>Home</a>
           <a href={siteLinks.about}>About Us</a>
           <a href={siteLinks.team}>Meet Our Team</a>
+          <a href={siteLinks.moments}>Our Cute Moments</a>
+          <a href={siteLinks.resources}>Free Resources</a>
           <a href={siteLinks.services}>Our Services</a>
           <a href={siteLinks.gettingStarted}>Getting Started &amp; FAQs</a>
           <a href={siteLinks.contact}>Contact Us</a>
