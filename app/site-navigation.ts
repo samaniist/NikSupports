@@ -1,4 +1,5 @@
 import { serviceGroups, servicePath } from './our-services/service-data';
+import { guideSections } from './getting-started/guide-data';
 
 /** Live destinations are centralised so new pages can be connected without changing the menu. */
 export const siteLinks = {
@@ -8,7 +9,7 @@ export const siteLinks = {
   moments: '/our-cute-moments',
   resources: '/resources',
   services: '/our-services',
-  gettingStarted: '/#before-hello',
+  gettingStarted: '/getting-started',
   contact: '/#start-a-conversation',
   referral: '/#start-a-conversation',
   feedback: '/#feedback-complaints',
@@ -29,8 +30,8 @@ export const primaryNavigation: NavigationItem[] = [
     ...serviceGroups.map((group,index)=>({title: group.title, links: [...(index===0 ? [{label: 'All Services', href: siteLinks.services}] : []), ...group.items.map(item=>({label:item.title,href:servicePath(item.id)}))]})),
   ]},
   {id: 'getting-started', label: 'Getting Started', description: 'You don’t need to have everything worked out before you reach out.', sections: [
-    {title: 'Your first steps', links: [{label: 'Your First Conversation', href: siteLinks.gettingStarted}, {label: 'Where We Work'}, {label: 'Assessments & Supporting Reports'}, {label: 'Help Applying for the NDIS'}]},
-    {title: 'A little clarity', links: [{label: 'Costs & Service Agreements'}, {label: 'Your Rights & Choices'}, {label: 'Frequently Asked Questions', href: siteLinks.gettingStarted}]},
+    {title: 'Your first steps', links: [{label:'Getting Started',href:siteLinks.gettingStarted},...guideSections.slice(0,4).map(s=>({label:s.label,href:siteLinks.gettingStarted+'#'+s.id}))]},
+    {title: 'A little clarity', links: guideSections.slice(4).map(s=>({label:s.label,href:siteLinks.gettingStarted+'#'+s.id}))},
   ]},
   {id: 'resources', label: 'Resources', description: 'Practical tools for communication and everyday life.', sections: [
     {links: [{label: 'Free Resources', href: siteLinks.resources}, {label: 'Communication & Emotion Cards', href: siteLinks.resources + '#communication-cards'}]},
