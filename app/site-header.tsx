@@ -9,6 +9,16 @@ export default function SiteHeader() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const header = root.current;
+    const compact = () => {
+      const value = String(window.scrollY > 60);
+      if (header && header.dataset.compact !== value) header.dataset.compact = value;
+    };
+    compact();
+    window.addEventListener('scroll', compact, {passive:true});
+    return () => window.removeEventListener('scroll', compact);
+  }, []);
   function close() { setMobileOpen(false); setExpanded(null); }
 
   useEffect(() => {
@@ -39,7 +49,7 @@ export default function SiteHeader() {
   }, [mobileOpen, expanded]);
 
   return <header className="site-header" ref={root}>
-    <a className="brand" href={siteLinks.home} aria-label="Nik Supports home" onClick={close}><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></a>
+    <a className="brand" href={siteLinks.home} aria-label="Nik Supports home" onClick={close}><span className="brand-symbol"><img className="brand-logo" src="/nik-supports-sage-logo.png" alt="Nik Supports" width={1254} height={1254}/></span><span className="brand-name">Nik Supports</span></a>
     <button ref={toggle} className="site-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="site-primary-nav" onClick={() => { setMobileOpen(!mobileOpen); setExpanded(null); }}><span>{mobileOpen ? 'Close' : 'Menu'}</span><span className="site-menu-lines" aria-hidden="true"><i/><i/></span></button>
     <nav aria-label="Main navigation" id="site-primary-nav" className="site-primary-nav" data-open={mobileOpen}>
       {primaryNavigation.map(item => 'sections' in item ? <div className="site-nav-group" key={item.id}>
