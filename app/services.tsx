@@ -58,6 +58,8 @@ export default function Services({
     if (!el) return;
     let frame = 0,
       lastProgress = -1;
+    const panels = Array.from(el.querySelectorAll<HTMLElement>('.service-panel'));
+    let previousIndex = -1;
     const draw = () => {
       frame = 0;
       const r = el.getBoundingClientRect();
@@ -69,15 +71,17 @@ export default function Services({
       const local = phase - idx;
       const travel = idx === 2 ? 2 : idx + Math.max(0, Math.min(1, (local - 0.68) / 0.32));
       el.style.setProperty('--service-travel', String(travel));
-      setActive(idx);
-      el.querySelectorAll<HTMLElement>('.service-panel').forEach((panel, i) => {
+      if (previousIndex !== idx) setActive(idx);
+      panels.forEach((panel, i) => {
         panel.style.setProperty(
           '--beat',
           String(animated ? Math.min(1, Math.max(0, (phase - i) / 0.65)) : 1),
         );
+        if (previousIndex === idx) return;
         panel.inert = animated && i !== idx;
         panel.setAttribute('aria-hidden', String(animated && i !== idx));
       });
+      previousIndex = idx;
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(draw);
