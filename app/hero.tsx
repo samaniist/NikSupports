@@ -6,6 +6,7 @@ import Needs from './needs';
 import Services from './services';
 import BeforeHello from './before-hello';
 import Contact from './contact';
+import { serviceGroups } from './our-services/service-data';
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
@@ -15,8 +16,16 @@ export default function Hero() {
   const scene = useRef<HTMLElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const [preferred, setPreferred] = useState<number | null>(null);
+  const [requestedService, setRequestedService] = useState('');
   const [motion, setMotion] = useState(true);
   const [chapter, setChapter] = useState(0);
+  useEffect(() => {
+    // Service-page links can select any published service. Never forward arbitrary query values.
+    const id = new URLSearchParams(window.location.search).get('support');
+    if (id && serviceGroups.some(group => group.items.some(item => item.id === id))) {
+      setRequestedService(id);
+    }
+  }, []);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setMotion(!media.matches);
@@ -24,10 +33,13 @@ export default function Hero() {
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
-  const open = () =>
+  const showContact = (serviceId: string) => {
+    setRequestedService(serviceId);
     document
       .getElementById('start-a-conversation')
       ?.scrollIntoView({ behavior: motion ? 'smooth' : 'instant', block: 'start' });
+  };
+  const open = () => showContact('');
   return (
     <>
       <main id="main">
@@ -118,7 +130,7 @@ export default function Hero() {
           <span id="meet-nikoo" className="cinema-anchor" aria-hidden="true" />
         </section>
         <Needs motion={motion} onConnect={open} onChoose={setPreferred} />
-        <Services motion={motion} preferred={preferred} onConnect={open} />
+        <Services motion={motion} preferred={preferred} onConnect={showContact} />
         <section className="practice-proof" aria-labelledby="training-title">
           <div>
             <p>Nikoo Jalilvand Fard · Founder</p>
@@ -147,7 +159,7 @@ export default function Hero() {
           </dl>
         </section>
         <BeforeHello motion={motion} onConnect={open} />
-        <Contact motion={motion} />
+        <Contact motion={motion} requestedService={requestedService} />
       </main>
       <dialog
         ref={dialog}

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 const items = [
   {
+    id: 'positive-behaviour-support',
     name: 'Positive Behaviour Support',
     short: 'Understand',
     title: 'When words are hard to find',
@@ -10,6 +11,7 @@ const items = [
     body: 'A picture card can help someone say “I need a break”. We look at what happens before difficult moments and practise ways to make needs understood.',
   },
   {
+    id: 'support-coordination',
     name: 'Support Coordination',
     short: 'Connect',
     title: 'A plan for the week ahead',
@@ -18,6 +20,7 @@ const items = [
     body: 'Want to join an art group? We can compare local options, check costs against your plan and make the first call together.',
   },
   {
+    id: 'psychosocial-recovery-coaching',
     name: 'Psychosocial Recovery',
     short: 'Grow',
     title: 'Dinner, one step at a time',
@@ -38,7 +41,7 @@ export default function Services({
 }: {
   motion: boolean;
   preferred: number | null;
-  onConnect: () => void;
+  onConnect: (serviceId: string) => void;
 }) {
   const [short, setShort] = useState(false);
   useEffect(() => {
@@ -136,7 +139,7 @@ export default function Services({
                   </p>
                   <h2>{s.title}</h2>
                   <p className="service-body">{s.body}</p>
-                  <button className="primary" onClick={onConnect}>
+                  <button className="primary" onClick={() => onConnect(s.id)}>
                     Ask about this service <Arrow />
                   </button>
                 </div>
